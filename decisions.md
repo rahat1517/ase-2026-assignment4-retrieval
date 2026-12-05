@@ -1,7 +1,7 @@
 # Decision record
 
-Name:
-Roll:
+Name: G. M. Rashidul Islam Rahat
+Roll: BSSE1517
 Repository URL: https://github.com/rahat1517/ase-2026-assignment4-retrieval
 
 ## Baseline
