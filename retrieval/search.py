@@ -1,4 +1,3 @@
-"""BM25, dense and hybrid retrieval over notice chunks. Decisions D3 to D5 live here."""
 import hashlib
 import json
 import math
@@ -53,7 +52,6 @@ class BM25:
 
 
 class Dense:
-    """multilingual-e5-small. Embeddings are cached in .cache/ so CI and reruns are fast."""
 
     def __init__(self, texts, model_name):
         try:
@@ -84,7 +82,6 @@ def rank(scored):
 
 
 def rrf(lists, weights, k):
-    """Reciprocal rank fusion: each list gives weight / (k + rank) to every item it ranks."""
     fused = Counter()
     for lst, w in zip(lists, weights):
         for r, (i, _) in enumerate(lst, start=1):
@@ -105,7 +102,6 @@ class Retriever:
         self.dense = Dense(texts, cfg.get("dense_model", "intfloat/multilingual-e5-small")) if kind in ("dense", "hybrid") else None
 
     def allowed(self, user_role):
-        """Permission filter BEFORE ranking. Faculty see everything; students never see faculty notices."""
         out = []
         for i, c in enumerate(self.chunks):
             n = c["notice"]
@@ -117,8 +113,6 @@ class Retriever:
         return out
 
     def search(self, query, user_role="student", k=None):
-        """Return up to k hits, one per notice: {doc_id, score, text, source, published}.
-        Returns [] (abstain) when the best score is below min_score."""
         k = k or self.cfg.get("k", 10)
         allowed = self.allowed(user_role)
         kind = self.cfg["retriever"]
@@ -128,7 +122,6 @@ class Retriever:
             ranked = rank(self.dense.scores(query, allowed))
         else:
             h = self.cfg.get("hybrid", {})
-            # Drop BM25 zero scores: a notice with no matching word has no rank to fuse.
             lexical = [x for x in rank(self.bm25.scores(self.tokenize(query), allowed)) if x[1] > 0]
             ranked = rrf([lexical,
                           rank(self.dense.scores(query, allowed))],

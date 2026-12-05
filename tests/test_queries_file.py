@@ -1,4 +1,3 @@
-"""Checks the labelled query file, including the 10 queries you add."""
 from retrieval.metrics import load_queries
 from retrieval.search import load_notices
 

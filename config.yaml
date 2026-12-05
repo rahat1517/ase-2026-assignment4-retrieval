@@ -1,17 +1,12 @@
-# Your four decisions (see ASSIGNMENT.md). Try options first with
-#   python -m retrieval.report --set tokenizer=stem --compare baseline
-# then write your final choices here.
+tokenizer: stem
+chunker: heading
+add_title: false
+retriever: hybrid
+drop_superseded: false
 
-tokenizer: stem         # D1  split | words | stem | ngrams
-chunker: heading         # D2  whole | heading
-add_title: false        # D2  true = put the notice title and date on every chunk
-retriever: hybrid       # D3  bm25 | dense | hybrid
-drop_superseded: false  # D4  true = hide notices that a newer notice replaces
-
-# You do not need to change anything below this line.
-min_score: 0            # optional: return nothing when the best score is below this (0 = always answer)
+min_score: 0
 k: 10
-chunk_size: 80          # only for chunker: fixed
+chunk_size: 80
 bm25:
   k1: 1.5
   b: 0.75

@@ -1,10 +1,3 @@
-"""Print retrieval metrics for the current config.
-
-    python -m retrieval.report
-    python -m retrieval.report --save baseline
-    python -m retrieval.report --set tokenizer=stem --compare baseline
-    python -m retrieval.report --misses
-"""
 import argparse
 import json
 
@@ -21,7 +14,6 @@ def parse_sets(pairs):
 
 
 def cell(m, key, old=None):
-    """'0.77' or '0.77 (+0.01)' when an earlier run is given."""
     if key not in m:
         return "-"
     s = f"{m[key]:.2f}"

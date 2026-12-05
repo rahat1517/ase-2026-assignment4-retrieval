@@ -1,4 +1,3 @@
-"""A student must never see a faculty-only notice. Do not weaken or delete this test."""
 from retrieval.metrics import load_queries
 from retrieval.search import load_notices
 

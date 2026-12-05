@@ -1,8 +1,3 @@
-"""The CI recall gate. A change that drops Recall@10 more than MARGIN below BASELINE fails the build.
-
-BASELINE is the measured Recall@10 of the committed config.yaml on visible.jsonl.
-Re-measure and update it when you change the config on purpose (decision D6).
-"""
 from retrieval.metrics import evaluate, load_queries
 
 BASELINE, MARGIN = 0.887, 0.02

@@ -5,10 +5,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from retrieval.search import load_retriever  # noqa: E402
+from retrieval.search import load_retriever
 
 
 @pytest.fixture(scope="session")
 def retriever():
-    """The retriever exactly as config.yaml describes it."""
     return load_retriever()

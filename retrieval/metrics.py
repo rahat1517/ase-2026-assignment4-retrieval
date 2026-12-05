@@ -1,4 +1,3 @@
-"""Recall@k, MRR, nDCG@k, no-answer accuracy and stale rate over labelled queries."""
 import json
 import math
 import time
@@ -37,8 +36,8 @@ class Result:
     recall: float
     mrr: float
     ndcg: float
-    no_answer: float      # share of no-answer queries where the retriever returned nothing
-    stale: float          # share of answerable queries with a superseded notice ranked above a relevant one
+    no_answer: float
+    stale: float
     ms_per_query: float
     n: int
     by_slice: dict = field(default_factory=dict)

@@ -1,31 +1,23 @@
-"""Tokenizers and chunkers. Decisions D1 (tokenizer) and D2 (chunking) live here."""
 import re
 import unicodedata
 
 BN_TO_ASCII = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
-# Python's \w does not match Bangla vowel signs (া ি ে ...), so r"\w+" cuts
-# "পরীক্ষার" into "পর", "ক", "ষ", "র". Add the whole Bangla block explicitly.
 WORD = re.compile(r"[\w\u0980-\u09FF]+")
-# A heading is a numbered line: "1. General" or "১. সাধারণ"
 HEADING = re.compile(r"^[0-9০-৯]+\.\s+\S", re.MULTILINE)
 
-# Longest first, so "গুলোর" is tried before "র".
 BN_SUFFIXES = sorted([unicodedata.normalize("NFC", x) for x in ["গুলো", "গুলি", "গুলোর", "দের", "রা", "ের", "য়ের", "কে", "তে", "য়", "র", "এ", "টি", "টা"]],
                      key=len, reverse=True)
 
 
 def tok_split(text):
-    """Baseline: lowercase, split on whitespace. Punctuation stays glued on ("15,")."""
     return text.lower().split()
 
 
 def tok_words(text):
-    """Word characters only, Bangla digits mapped to ASCII (১৫ -> 15)."""
     return WORD.findall(unicodedata.normalize("NFC", text.lower()).translate(BN_TO_ASCII))
 
 
 def tok_stem(text):
-    """tok_words plus a crude Bangla suffix stripper (পরীক্ষার -> পরীক্ষা)."""
     out = []
     for w in tok_words(text):
         for s in BN_SUFFIXES:
@@ -37,7 +29,6 @@ def tok_stem(text):
 
 
 def tok_ngrams(text, n=3):
-    """tok_words plus character n-grams of each word, so partial matches still score."""
     out = []
     for w in tok_words(text):
         out.append(w)
@@ -54,7 +45,6 @@ def chunk_whole(notice, size):
 
 
 def chunk_heading(notice, size):
-    """One chunk per numbered section."""
     text = notice["text"]
     starts = [m.start() for m in HEADING.finditer(text)] or [0]
     if starts[0] != 0:
@@ -64,7 +54,6 @@ def chunk_heading(notice, size):
 
 
 def chunk_fixed(notice, size):
-    """Fixed windows of `size` words, ignoring structure."""
     words = notice["text"].split()
     return [" ".join(words[i:i + size]) for i in range(0, len(words), size)] or [""]
 
@@ -73,7 +62,6 @@ CHUNKERS = {"whole": chunk_whole, "heading": chunk_heading, "fixed": chunk_fixed
 
 
 def make_chunks(notices, cfg):
-    """Return a list of {doc_id, text, notice} chunks. add_title prepends title and date to every chunk."""
     chunker = CHUNKERS[cfg["chunker"]]
     chunks = []
     for n in notices:
