@@ -27,3 +27,14 @@ def test_bangla_slice_does_not_get_worse(retriever):
     MIN = 0.90
     bangla = [q for q in load_queries("visible.jsonl") if q["slice"] == "bangla"]
     assert evaluate(retriever, bangla, k=10).recall >= MIN
+
+
+def test_partly_replaced_notice_stays_findable(retriever):
+    top10 = [h["doc_id"] for h in retriever.search("CSE 4101 midterm date", user_role="student", k=10)]
+    assert "IIT-2026-088" in top10
+
+
+def test_date_slice_does_not_get_worse(retriever):
+    MIN = 0.90
+    dates = [q for q in load_queries("visible.jsonl") if q["slice"] == "date"]
+    assert evaluate(retriever, dates, k=10).recall >= MIN

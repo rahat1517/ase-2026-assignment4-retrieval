@@ -48,3 +48,13 @@
 {"qid": "q048", "query": "convocation gown collection", "user_role": "student", "relevant": [], "slice": "no_answer"}
 {"qid": "q049", "query": "CSE 4115 midterm date", "user_role": "student", "relevant": ["IIT-2026-117"], "slice": "stale"}
 {"qid": "q050", "query": "BSSE semester fee amount", "user_role": "student", "relevant": ["IIT-2026-102"], "slice": "stale"}
+{"qid": "s001", "query": "can I install software on lab computers", "user_role": "student", "relevant": ["IIT-2026-084"], "slice": "english"}
+{"qid": "s002", "query": "শীতকালীন সেমিস্টারের কোর্স নিবন্ধন কবে", "user_role": "student", "relevant": ["IIT-2026-115"], "slice": "bangla"}
+{"qid": "s003", "query": "robotics club er event e register korbo kivabe", "user_role": "student", "relevant": ["IIT-2026-153"], "slice": "banglish"}
+{"qid": "s004", "query": "CSE 4115 teaching assistant recruitment", "user_role": "student", "relevant": ["IIT-2026-109"], "slice": "course_code"}
+{"qid": "s005", "query": "CSE 4116 class batil hoise naki", "user_role": "student", "relevant": ["IIT-2026-034"], "slice": "banglish"}
+{"qid": "s006", "query": "ল্যাব কম্পিউটারে সফটওয়্যার ইনস্টল করা যাবে?", "user_role": "student", "relevant": ["IIT-2026-084"], "slice": "bangla→english"}
+{"qid": "s007", "query": "২য় সেমিস্টারের ফলাফল কোথায় পাব", "user_role": "student", "relevant": ["IIT-2026-174"], "slice": "bangla→english"}
+{"qid": "s008", "query": "which midterm is on 17 December 2026", "user_role": "student", "relevant": ["IIT-2026-088"], "slice": "date"}
+{"qid": "s009", "query": "invigilation duty roster 3rd semester", "user_role": "student", "relevant": [], "slice": "permission"}
+{"qid": "s010", "query": "parking sticker application form", "user_role": "student", "relevant": [], "slice": "no_answer"}
